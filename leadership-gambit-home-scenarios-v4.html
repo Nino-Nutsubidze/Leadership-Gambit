@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leadership Gambit: Department Scenarios (EN / AR)</title>
+<style>
+  :root{
+    --brand-dark:#00313C;
+    --brand-accent:#F1CEB3;
+    --brand-cream:#F0E9E0;
+    --brand-teal:#074E59;
+    --ink:#102A2D;
+    --line:#E2E8EA;
+    --mint:#E6F3F1;
+    --warn:#FFF7EC;
+    --disabled:#dde7ea;
+  }
+  *{box-sizing:border-box}
+  html[dir="rtl"] body{font-family:"Tajawal", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif}
+  body{
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    margin:0;color:var(--ink);
+    background:linear-gradient(180deg,var(--brand-cream),#fff 60%);
+  }
+  header{
+    position:sticky;top:0;z-index:10;
+    background:var(--brand-dark);color:#fff;padding:16px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px
+  }
+  h1{margin:0;font-size:20px}
+  .tag{background:var(--brand-accent);color:#2a2a2a;padding:6px 10px;border-radius:999px;font-weight:600;font-size:12px}
+  .muted{color:#5a6f73}
+  main{max-width:1100px;margin:18px auto;padding:0 16px 140px}
+  .layout{display:grid;grid-template-columns:2fr 1.3fr;gap:14px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.06);padding:14px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .pill{display:inline-block;background:var(--mint);color:#0d3c40;border:1px solid #c9e3df;padding:4px 8px;border-radius:999px;font-size:12px;font-weight:700}
+  .btn{appearance:none;border:none;border-radius:10px;padding:10px 12px;background:var(--brand-teal);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .btn.secondary{background:#fff;color:var(--brand-teal);border:1px solid var(--brand-teal)}
+  .btn.ghost{background:#fff;color:#0d3c40;border:1px dashed #c9e3df}
+  .btn.min{font-size:12px;padding:6px 8px;border-radius:8px}
+  .tray{display:flex;gap:10px;flex-wrap:wrap}
+  .token{
+    background:#ffffff;border:1px dashed var(--brand-teal);
+    padding:10px 12px;border-radius:10px;user-select:none;
+    min-width:150px;text-align:center;font-weight:700;cursor:grab
+  }
+  .token:active{cursor:grabbing}
+  .token.disabled{
+    border-color:var(--disabled); color:#8aa0a6; background:#f7fbfc;
+    cursor:not-allowed; opacity:0.7
+  }
+  .team{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:8px}
+  .card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;min-height:170px}
+  .card h3{margin:0 0 4px 0}
+  .dropzone{
+    border:2px dashed #c9e3df;border-radius:10px;padding:8px;text-align:center;
+    color:#0d3c40;background:#FAFCFD;margin-top:8px;min-height:44px
+  }
+  .dropzone.over{background:#E6F3F1}
+  .kpi{border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;margin-top:8px}
+  .progress{height:8px;background:#E8F0F2;border-radius:999px;overflow:hidden}
+  .progress>div{height:100%;width:0;background:var(--brand-teal);transition:width .3s ease}
+  .conseq{list-style:disc;padding-left:18px;margin:8px 0 0 16px}
+  .footerbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+  .scenario-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .tab{border:1px solid var(--brand-teal);padding:6px 10px;border-radius:999px;cursor:pointer}
+  .tab.active{background:var(--brand-teal);color:#fff}
+  .target{border:1px dashed var(--brand-teal);border-radius:12px;padding:10px;margin-top:8px;background:#FAFCFD}
+  .target.good{border-color:#1e7f54}
+  .home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:10px}
+  .home-card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .home-card h3{margin:0}
+  .home-hero{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+  .home-steps{list-style:decimal;padding-left:18px;margin:8px 0 0 16px}
+  html[dir="rtl"] .conseq{padding-left:0;margin:8px 16px 0 0}
+  .nav{display:flex;gap:6px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1 id="titleH1">Leadership Gambit: Department Scenarios</h1>
+    <span class="tag">Floward | P&amp;C</span>
+  </div>
+  <div class="row">
+    <span id="subtitle" class="muted small">Choose a department and allocate resources to hit the target.</span>
+    <button id="langSwitch" class="btn secondary" style="font-size:13px;padding:6px 10px;">العربية</button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME VIEW -->
+  <section id="homeView" class="panel">
+    <div class="home-hero">
+      <div>
+        <h2 id="homeTitle" style="margin:0 0 6px 0;">Welcome to Leadership Gambit</h2>
+        <div id="homeSub" class="muted">You have limited resources. For each department, 3 of 5 resources are available. Drag and drop the 3 resources onto the 3 best-fit team members. One person will receive nothing. Your goal is to meet or exceed the target.</div>
+        <ul id="homeSteps" class="home-steps">
+          <li>Open a department scenario.</li>
+          <li>Read each person’s situation.</li>
+          <li>Drag the 3 available resources onto 3 of the 4 people.</li>
+          <li>Check the potential consequences and the score.</li>
+          <li>Use Auto Optimize or Shuffle to explore options.</li>
+        </ul>
+      </div>
+      <div class="nav">
+        <button id="startFirst" class="btn">Start</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="pill" id="homePill">Departments</span>
+    </div>
+    <div id="homeGrid" class="home-grid"></div>
+  </section>
+
+  <!-- SIMULATION VIEW -->
+  <section id="simView" class="panel" style="display:none;">
+    <div class="scenario-tabs" id="tabs"></div>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div class="row">
+        <span class="pill" id="pillTokens">Tokens: <strong id="tokensLeft">3</strong> / 3</span>
+        <span class="pill" id="pillGoal">Goal: hit target score</span>
+      </div>
+      <div class="nav">
+        <button id="backHome" class="btn secondary min">Back to Home</button>
+        <button id="prevBtn" class="btn ghost min">Prev</button>
+        <button id="nextBtn" class="btn min">Next</button>
+      </div>
+    </div>
+
+    <div class="hint" id="hintText"><strong>How it works:</strong> Each department has 3 relevant resources (from a pool of 5). Drag each resource to the best-fit person. One person will get nothing. Choose wisely.</div>
+
+    <div class="layout">
+      <div>
+        <div class="tray" id="tray"></div>
+        <div class="team" id="team"></div>
+      </div>
+
+      <aside>
+        <h3 id="conseqTitle" style="margin:0 0 6px 0;">Potential Consequences</h3>
+        <ul id="conseqList" class="conseq"></ul>
+
+        <div class="kpi">
+          <div class="row" style="justify-content:space-between">
+            <div><strong id="kpiMotLbl">Avg Motivation</strong></div>
+            <div id="kpiMotVal">0%</div>
+          </div>
+          <div class="progress"><div id="kpiMotBar"></div></div>
+        </div>
+        <div class="kpi">
+          <div class="row" style="justify-content:space-between">
+            <div><strong id="kpiCoverageLbl">Coverage</strong></div>
+            <div id="kpiCoverageVal">0/4</div>
+          </div>
+          <div class="small muted" id="kpiCoverageHint">People with a resource.</div>
+        </div>
+
+        <div class="target" id="targetBox">
+          <div class="row" style="justify-content:space-between">
+            <div><strong id="targetTitle">Target to Win</strong></div>
+            <div id="targetStatus" class="small">Keep tuning...</div>
+          </div>
+          <div id="targetDesc" class="small">Avg Motivation ≥ <span id="targetAvgNum">70</span>%, Coverage = 3.</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="footerbar">
+  <div class="row">
+    <button id="resetBtn" class="btn secondary">Reset</button>
+    <button id="autoBtn" class="btn secondary">Auto Optimize</button>
+    <button id="shuffleBtn" class="btn">Shuffle</button>
+  </div>
+  <div class="muted small" id="footerTip">Tip: Stretch stars, build skills for steady contributors, protect new hires, and restore confidence for high potentials.</div>
+</div>
+
+<script>
+// i18n
+const i18n = {
+  en: {
+    title:"Leadership Gambit: Department Scenarios",
+    subtitle:"Choose a department and allocate resources to hit the target.",
+    homeTitle:"Welcome to Leadership Gambit",
+    homeSub:"You have limited resources. For each department, 3 of 5 resources are available. Drag and drop the 3 resources onto the 3 best-fit team members. One person will receive nothing. Your goal is to meet or exceed the target.",
+    steps:["Open a department scenario.","Read each person’s situation.","Drag the 3 available resources onto 3 of the 4 people.","Check the potential consequences and the score.","Use Auto Optimize or Shuffle to explore options."],
+    homePill:"Departments",
+    start:"Start",
+    tokens:"Tokens: ",
+    goal:"Goal: hit target score",
+    howTitle:"How it works:",
+    howText:"Each department has 3 relevant resources (from a pool of 5). Drag each resource to the best-fit person. One person will get nothing. Choose wisely.",
+    potential:"Potential Consequences",
+    avgMot:"Avg Motivation",
+    coverage:"Coverage",
+    coverageHint:"People with a resource.",
+    target:"Target to Win",
+    success:"Success!",
+    tuning:"Keep tuning...",
+    tip:"Tip: Stretch stars, build skills for steady contributors, protect new hires, and restore confidence for high potentials.",
+    buttons:{reset:"Reset", auto:"Auto Optimize", shuffle:"Shuffle", back:"Back to Home", prev:"Prev", next:"Next"},
+    tokensPool:{ lead:"Lead New Project", training:"Training Budget", coaching:"Coaching Time", tools:"Tools / Automation", recognition:"Recognition" },
+    labels:{ drop:"Drop here", assigned:"Assigned: ", available:"available", notAvail:"Not available" },
+    homeCards:[
+      { id:"cat", title:"Category (F&B)", desc:"Seasonal range launch. Vendor onboarding needs speed and content quality."},
+      { id:"ops", title:"Operations", desc:"Mini-peak readiness. Improve SLA without burnout."},
+      { id:"fin", title:"Finance", desc:"Tight month-end close. Fewer reclasses and fast reconciliations."},
+      { id:"bd",  title:"Business Development", desc:"Open new logos while defending core accounts."},
+      { id:"dm",  title:"Digital Marketing", desc:"Lift ROAS in 4 weeks with smarter testing and tooling."}
+    ]
+  },
+  ar: {
+    title:"مقام القيادة: سيناريوهات الأقسام",
+    subtitle:"اختر قسمًا ووزّع الموارد لتحقيق الهدف.",
+    homeTitle:"مرحبًا بك في مقام القيادة",
+    homeSub:"لديك موارد محدودة. في كل قسم، تتوفر 3 من أصل 5 موارد. اسحب الموارد الثلاثة إلى أفضل 3 أعضاء. سيبقى شخص دون مورد. هدفك هو بلوغ أو تجاوز الهدف.",
+    steps:["افتح سيناريو قسم.","اقرأ موقف كل شخص.","اسحب الموارد الثلاثة إلى 3 من أصل 4 أشخاص.","تحقق من التبعات المحتملة والنتيجة.","استخدم التحسين التلقائي أو التبديل لاكتشاف الخيارات."],
+    homePill:"الأقسام",
+    start:"بدء",
+    tokens:"الرموز: ",
+    goal:"الهدف: بلوغ النتيجة المستهدفة",
+    howTitle:"طريقة العمل:",
+    howText:"لكل قسم 3 موارد مناسبة (من أصل 5). اسحب كل مورد إلى الشخص الأنسب. سيبقى شخص دون مورد. اختر بحكمة.",
+    potential:"التبعات المحتملة",
+    avgMot:"متوسط الدافعية",
+    coverage:"التغطية",
+    coverageHint:"عدد الأشخاص الذين لديهم مورد.",
+    target:"الهدف للفوز",
+    success:"نجاح!",
+    tuning:"تابع الضبط...",
+    tip:"نصيحة: مدّد النجوم، وابنِ المهارات للمستقرين، واحمِ المنضمين الجدد، واستعد الثقة لأصحاب الإمكانات.",
+    buttons:{reset:"إعادة ضبط", auto:"تحسين تلقائي", shuffle:"تبديل", back:"عودة إلى الرئيسية", prev:"السابق", next:"التالي"},
+    tokensPool:{ lead:"قيادة مشروع جديد", training:"ميزانية تدريب", coaching:"وقت توجيه", tools:"أدوات/أتمتة", recognition:"تقدير/اعتراف" },
+    labels:{ drop:"أسقط هنا", assigned:"مُسنَد: ", available:"متاح", notAvail:"غير متاح" },
+    homeCards:[
+      { id:"cat", title:"إدارة الفئات (أغذية ومشروبات)", desc:"إطلاق تشكيلة موسمية. نحتاج سرعة في ضمّ المورّدين وجودة محتوى."},
+      { id:"ops", title:"العمليات", desc:"الاستعداد لذروة مصغرة. حسّن SLA دون إنهاك."},
+      { id:"fin", title:"المالية", desc:"إقفال نهاية شهر محكم. تقليل إعادة التصنيف وتسريع التسويات."},
+      { id:"bd",  title:"تطوير الأعمال", desc:"فتح شعارات جديدة مع حماية الحسابات الأساسية."},
+      { id:"dm",  title:"التسويق الرقمي", desc:"رفع ROAS خلال 4 أسابيع باختبارات وأدوات أذكى."}
+    ]
+  }
+};
+
+// Scenarios with baseline narratives for "none" state.
+const SCENARIOS = [
+  { id:"cat", name_en:"Category (F&B)", name_ar:"إدارة الفئات (أغذية ومشروبات)",
+    active:["lead","training","coaching"], target:{avg:70, cov:3},
+    people:[
+      { id:"ibrahim", name_en:"Ibrahim", name_ar:"إبراهيم", base:60,
+        sit_en:"Star vendor negotiator bored by routine SKUs. Needs stretch ownership.",
+        sit_ar:"مفاوض مورّدين متميز ملّ من المنتجات الروتينية. يحتاج ملكية متمددة.",
+        del:{ lead:20, training:8, coaching:5 },
+        cons:{ none_en:"Ibrahim's motivation is now 60%. Feels overlooked for strategic ranges.", none_ar:"دافعية إبراهيم الآن 60٪. يشعر بأنه مُتجاهَل عن التشكيلات الاستراتيجية." } },
+      { id:"samira", name_en:"Samira", name_ar:"سميرة", base:60,
+        sit_en:"Content lead with vendor quality backlog.",
+        sit_ar:"قائدة محتوى تواجه تراكمًا في الجودة من المورّدين.",
+        del:{ lead:5, training:16, coaching:10 },
+        cons:{ none_en:"Samira's motivation is now 60%. Feels development is not a priority.", none_ar:"دافعية سميرة الآن 60٪. تشعر أن تطويرها ليس أولوية." } },
+      { id:"ali", name_en:"Ali", name_ar:"علي", base:40,
+        sit_en:"High potential planner rebuilding confidence after a forecast miss.",
+        sit_ar:"مخطط ذو إمكانات عالية يستعيد الثقة بعد خطأ في التوقع.",
+        del:{ lead:-5, training:10, coaching:20 },
+        cons:{ none_en:"Ali's motivation is now 40%. Confidence is fragile after the miss.", none_ar:"دافعية علي الآن 40٪. ثقته هشة بعد الخطأ." } },
+      { id:"zainab", name_en:"Zainab", name_ar:"زينب", base:65,
+        sit_en:"New hire handling vendor onboarding and SKU hygiene.",
+        sit_ar:"منضمة جديدة تتولى ضمّ المورّدين ونظافة الأصناف.",
+        del:{ lead:-8, training:16, coaching:14 },
+        cons:{ none_en:"Zainab's motivation is now 65%. Excited but needs structure.", none_ar:"دافعية زينب الآن 65٪. متحمسة لكنها تحتاج هيكلة." } }
+    ]
+  },
+  { id:"ops", name_en:"Operations", name_ar:"العمليات",
+    active:["tools","training","recognition"], target:{avg:68, cov:3},
+    people:[
+      { id:"omar", name_en:"Omar", name_ar:"عمر", base:58,
+        sit_en:"Shift lead preparing for mini-peak. Late handovers improving.",
+        sit_ar:"قائد وردية يستعد لذروة مصغرة. تحسن في التسليم المتأخر.",
+        del:{ tools:18, training:12, recognition:8 },
+        cons:{ none_en:"Omar's motivation is now 58%. Wants better tools to hit SLA.", none_ar:"دافعية عمر الآن 58٪. يريد أدوات أفضل لتحقيق SLA." } },
+      { id:"sara", name_en:"Sara", name_ar:"سارة", base:62,
+        sit_en:"New agent juggling volume. Needs structure for quality.",
+        sit_ar:"موظفة جديدة تتعامل مع حجم مكالمات. تحتاج هيكلة للجودة.",
+        del:{ tools:10, training:15, recognition:9 },
+        cons:{ none_en:"Sara's motivation is now 62%. Overwhelmed by volume.", none_ar:"دافعية سارة الآن 62٪. تشعر بالإرهاق من الحجم." } },
+      { id:"bilal", name_en:"Bilal", name_ar:"بلال", base:50,
+        sit_en:"High potential but inconsistent attendance. Needs accountability.",
+        sit_ar:"إمكانات عالية لكن حضور غير منتظم. يحتاج مساءلة.",
+        del:{ tools:8, training:10, recognition:8 },
+        cons:{ none_en:"Bilal's motivation is now 50%. Mixed signals on expectations.", none_ar:"دافعية بلال الآن 50٪. رسائل متباينة حول التوقعات." } },
+      { id:"fatima", name_en:"Fatima", name_ar:"فاطمة", base:64,
+        sit_en:"Quality specialist catching defects. Needs enablement to scale.",
+        sit_ar:"مختصة جودة تلتقط العيوب. تحتاج تمكينًا للتوسع.",
+        del:{ tools:12, training:10, recognition:8 },
+        cons:{ none_en:"Fatima's motivation is now 64%. Feels bottlenecked.", none_ar:"دافعية فاطمة الآن 64٪. تشعر بالاختناق." } }
+    ]
+  },
+  { id:"fin", name_en:"Finance", name_ar:"المالية",
+    active:["tools","training","coaching"], target:{avg:72, cov:3},
+    people:[
+      { id:"abbas", name_en:"Abbas", name_ar:"عباس", base:66,
+        sit_en:"Controller driving close. Friction in reconciliations.",
+        sit_ar:"مراقب مالي يقود الإقفال. احتكاك في التسويات.",
+        del:{ tools:14, training:7, coaching:6 },
+        cons:{ none_en:"Abbas's motivation is now 66%. Wants cleaner systems.", none_ar:"دافعية عباس الآن 66٪. يريد أنظمة أنظف." } },
+      { id:"noura", name_en:"Noura", name_ar:"نورة", base:60,
+        sit_en:"AP/AR lead with aging issues. Needs rigor.",
+        sit_ar:"قائدة الحسابات الدائنة/المدينة مع أعمار أرصدة. تحتاج انضباطًا.",
+        del:{ tools:12, training:16, coaching:10 },
+        cons:{ none_en:"Noura's motivation is now 60%. Aging feels stuck.", none_ar:"دافعية نورة الآن 60٪. أعمار الأرصدة عالقة." } },
+      { id:"imran", name_en:"Imran", name_ar:"عمران", base:55,
+        sit_en:"Analyst strong on models, weak on executive communication.",
+        sit_ar:"محلل قوي في النماذج وضعيف في تواصل القيادات.",
+        del:{ tools:10, training:10, coaching:18 },
+        cons:{ none_en:"Imran's motivation is now 55%. Insights land flat.", none_ar:"دافعية عمران الآن 55٪. الأفكار لا تصل بقوة." } },
+      { id:"julia", name_en:"Julia", name_ar:"جوليا", base:62,
+        sit_en:"Treasury newcomer ramping on cash operations.",
+        sit_ar:"منضمة جديدة في الخزينة تتأقلم على عمليات النقد.",
+        del:{ tools:9, training:14, coaching:12 },
+        cons:{ none_en:"Julia's motivation is now 62%. Needs structure to ramp.", none_ar:"دافعية جوليا الآن 62٪. تحتاج هيكلة للتسريع." } }
+    ]
+  },
+  { id:"bd", name_en:"Business Development", name_ar:"تطوير الأعمال",
+    active:["lead","training","recognition"], target:{avg:70, cov:3},
+    people:[
+      { id:"lama", name_en:"Lama", name_ar:"لمى", base:62,
+        sit_en:"Star closer stuck on mid-market. Wants enterprise crack.",
+        sit_ar:"مغلقة متميزة عالقة في السوق المتوسط. تريد اختراق المؤسسي.",
+        del:{ lead:20, training:8, recognition:9 },
+        cons:{ none_en:"Lama's motivation is now 62%. Feels capped at mid-market.", none_ar:"دافعية لمى الآن 62٪. تشعر بسقف في السوق المتوسط." } },
+      { id:"hassan", name_en:"Hassan", name_ar:"حسن", base:60,
+        sit_en:"Reliable farmer needs new logos to grow.",
+        sit_ar:"حافظ علاقات موثوق يحتاج شعارات جديدة للنمو.",
+        del:{ lead:6, training:14, recognition:9 },
+        cons:{ none_en:"Hassan's motivation is now 60%. Account growth plateaus.", none_ar:"دافعية حسن الآن 60٪. نمو الحسابات يتسطح." } },
+      { id:"riza", name_en:"Riza", name_ar:"ريزا", base:54,
+        sit_en:"High potential on partnerships but fears big-room pitching.",
+        sit_ar:"إمكانات عالية في الشراكات لكنه يخشى العروض الكبيرة.",
+        del:{ lead:-4, training:10, recognition:8 },
+        cons:{ none_en:"Riza's motivation is now 54%. Avoids bold opportunities.", none_ar:"دافعية ريزا الآن 54٪. يتجنب الفرص الجريئة." } },
+      { id:"oleg", name_en:"Oleg", name_ar:"أوليغ", base:58,
+        sit_en:"New SDR with booking rate below target.",
+        sit_ar:"منضم جديد كمندوب تطوير مبيعات ومعدل الحجز تحت الهدف.",
+        del:{ lead:-6, training:15, recognition:8 },
+        cons:{ none_en:"Oleg's motivation is now 58%. Needs structure to ramp.", none_ar:"دافعية أوليغ الآن 58٪. يحتاج هيكلة للتسريع." } }
+    ]
+  },
+  { id:"dm", name_en:"Digital Marketing", name_ar:"التسويق الرقمي",
+    active:["lead","tools","training"], target:{avg:70, cov:3},
+    people:[
+      { id:"mariam", name_en:"Mariam", name_ar:"مريم", base:60,
+        sit_en:"Creative star wants ownership of concept testing.",
+        sit_ar:"نجمة إبداع تريد ملكية اختبار مفهوم.",
+        del:{ lead:20, tools:14, training:8 },
+        cons:{ none_en:"Mariam's motivation is now 60%. Under challenged on scope.", none_ar:"دافعية مريم الآن 60٪. التحدي منخفض." } },
+      { id:"saeed", name_en:"Saeed", name_ar:"سعيد", base:58,
+        sit_en:"Paid media steady hand needs ROAS lift.",
+        sit_ar:"يد ثابتة في الإعلانات المدفوعة يحتاج رفع ROAS.",
+        del:{ lead:6, tools:12, training:16 },
+        cons:{ none_en:"Saeed's motivation is now 58%. ROAS stagnates.", none_ar:"دافعية سعيد الآن 58٪. ROAS جامد." } },
+      { id:"leen", name_en:"Leen", name_ar:"لين", base:56,
+        sit_en:"High potential creative with feedback sensitivity.",
+        sit_ar:"إمكانات عالية في الإبداع مع حساسية للتغذية الراجعة.",
+        del:{ lead:-4, tools:8, training:10 },
+        cons:{ none_en:"Leen's motivation is now 56%. Hesitates to ship bold ideas.", none_ar:"دافعية لين الآن 56٪. تتردد في طرح أفكار جريئة." } },
+      { id:"ola", name_en:"Ola", name_ar:"علا", base:55,
+        sit_en:"SEO newcomer. Needs fundamentals to rank faster.",
+        sit_ar:"منضمة جديدة في تحسين البحث. تحتاج أساسيات للترتيب أسرع.",
+        del:{ lead:-6, tools:16, training:14 },
+        cons:{ none_en:"Ola's motivation is now 55%. Slow ramp frustrates momentum.", none_ar:"دافعية علا الآن 55٪. تسارع بطيء يثبط الزخم." } }
+    ]
+  }
+];
+
+// App state
+let lang = "en";
+let view = "home";
+let currentScenarioIndex = 0;
+let assignments = {}; // personId -> tokenId
+const TOKENS_MAX = 3;
+
+// Elements
+const homeView = document.getElementById('homeView');
+const simView = document.getElementById('simView');
+const homeGrid = document.getElementById('homeGrid');
+const tabsEl = document.getElementById('tabs');
+const trayEl = document.getElementById('tray');
+const teamEl = document.getElementById('team');
+const conseqEl = document.getElementById('conseqList');
+const kpiMotVal = document.getElementById('kpiMotVal');
+const kpiMotBar = document.getElementById('kpiMotBar');
+const kpiCoverageVal = document.getElementById('kpiCoverageVal');
+const targetBox = document.getElementById('targetBox');
+const targetStatus = document.getElementById('targetStatus');
+const targetAvgNum = document.getElementById('targetAvgNum');
+
+// Helpers
+function tokensLeft(){ return TOKENS_MAX - Object.values(assignments).filter(Boolean).length; }
+function countAvailable(tokenId){
+  const assignedCount = Object.values(assignments).filter(v=>v===tokenId).length;
+  return 1 - assignedCount;
+}
+
+// Rendering
+function renderHome(){
+  homeGrid.innerHTML = "";
+  const cards = i18n[lang].homeCards;
+  cards.forEach((c, idx)=>{
+    const sc = SCENARIOS.find(s=>s.id===c.id);
+    const card = document.createElement('div');
+    card.className = 'home-card';
+    const h3 = document.createElement('h3'); h3.textContent = c.title;
+    const p = document.createElement('div'); p.className = 'muted'; p.textContent = c.desc;
+    const active = sc.active.map(t=>i18n[lang].tokensPool[t]).join(", ");
+    const res = document.createElement('div'); res.className = 'small muted'; res.textContent = (lang==='ar'?'الموارد المتاحة: ':'Available resources: ') + active;
+    const btn = document.createElement('button'); btn.className = 'btn'; btn.textContent = (lang==='ar'?'ابدأ':'Open');
+    btn.onclick = ()=>{ currentScenarioIndex = idx; assignments = {}; switchToSim(); };
+    card.appendChild(h3); card.appendChild(p); card.appendChild(res); card.appendChild(btn);
+    homeGrid.appendChild(card);
+  });
+
+  document.getElementById('homeTitle').textContent = i18n[lang].homeTitle;
+  document.getElementById('homeSub').textContent = i18n[lang].homeSub;
+  const steps = document.getElementById('homeSteps'); steps.innerHTML = "";
+  i18n[lang].steps.forEach(s=>{ const li=document.createElement('li'); li.textContent = s; steps.appendChild(li); });
+  document.getElementById('homePill').textContent = i18n[lang].homePill;
+  document.getElementById('startFirst').textContent = i18n[lang].start;
+}
+
+function renderTabs(){
+  tabsEl.innerHTML = "";
+  SCENARIOS.forEach((sc, idx)=>{
+    const tab = document.createElement('div');
+    tab.className = 'tab' + (idx===currentScenarioIndex ? ' active' : '');
+    tab.textContent = (lang==='ar' ? sc.name_ar : sc.name_en);
+    tab.onclick = ()=>{ currentScenarioIndex = idx; assignments = {}; renderAllSim(); };
+    tabsEl.appendChild(tab);
+  });
+}
+
+function renderHeader(){
+  document.getElementById('titleH1').textContent = i18n[lang].title;
+  document.getElementById('subtitle').textContent = i18n[lang].subtitle;
+  document.getElementById('langSwitch').textContent = lang==='ar' ? 'English' : 'العربية';
+  document.getElementById('pillTokens').innerHTML = i18n[lang].tokens + `<strong id="tokensLeft">${tokensLeft()}</strong> / ${TOKENS_MAX}`;
+  document.getElementById('pillGoal').textContent = i18n[lang].goal;
+  document.getElementById('hintText').innerHTML = `<strong>${i18n[lang].howTitle}</strong> ${i18n[lang].howText}`;
+  document.getElementById('conseqTitle').textContent = i18n[lang].potential;
+  document.getElementById('kpiMotLbl').textContent = i18n[lang].avgMot;
+  document.getElementById('kpiCoverageLbl').textContent = i18n[lang].coverage;
+  document.getElementById('kpiCoverageHint').textContent = i18n[lang].coverageHint;
+  document.getElementById('targetTitle').textContent = i18n[lang].target;
+  document.getElementById('backHome').textContent = i18n[lang].buttons.back;
+  document.getElementById('prevBtn').textContent = i18n[lang].buttons.prev;
+  document.getElementById('nextBtn').textContent = i18n[lang].buttons.next;
+  document.getElementById('resetBtn').textContent = i18n[lang].buttons.reset;
+  document.getElementById('autoBtn').textContent = i18n[lang].buttons.auto;
+  document.getElementById('shuffleBtn').textContent = i18n[lang].buttons.shuffle;
+  document.getElementById('footerTip').textContent = i18n[lang].tip;
+
+  const sc = SCENARIOS[currentScenarioIndex];
+  targetAvgNum.textContent = sc.target.avg;
+  document.getElementById('targetDesc').innerHTML = (lang==='ar'
+    ? `متوسط الدافعية ≥ <span id="targetAvgNum">${sc.target.avg}</span>٪، والتغطية = 3.`
+    : `Avg Motivation ≥ <span id="targetAvgNum">${sc.target.avg}</span>%, Coverage = 3.`);
+}
+
+function renderTray(){
+  trayEl.innerHTML = "";
+  const sc = SCENARIOS[currentScenarioIndex];
+  const all = ["lead","training","coaching","tools","recognition"];
+  all.forEach(tok => {
+    const token = document.createElement('div');
+    const isActive = sc.active.includes(tok);
+    token.className = 'token' + (isActive ? '' : ' disabled');
+    token.dataset.tokenId = tok;
+    token.textContent = i18n[lang].tokensPool[tok] + (isActive ? ` (${countAvailable(tok)} ${i18n[lang].labels.available})` : ` : ${i18n[lang].labels.notAvail}`);
+    if(isActive){
+      token.setAttribute('draggable', true);
+      token.addEventListener('dragstart', onDragStart);
+      token.addEventListener('dragend', onDragEnd);
+    } else {
+      token.setAttribute('draggable', false);
+    }
+    trayEl.appendChild(token);
+  });
+}
+
+function renderTeam(){
+  teamEl.innerHTML = "";
+  const sc = SCENARIOS[currentScenarioIndex];
+  sc.people.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const h3 = document.createElement('h3'); h3.textContent = (lang==='ar'?p.name_ar:p.name_en);
+    const desc = document.createElement('div'); desc.className = 'muted small'; desc.textContent = (lang==='ar'?p.sit_ar:p.sit_en);
+    const dz = document.createElement('div'); dz.className = 'dropzone'; dz.dataset.personId = p.id; dz.textContent = i18n[lang].labels.drop;
+    dz.addEventListener('dragover', e=>{e.preventDefault(); dz.classList.add('over');});
+    dz.addEventListener('dragleave', ()=>dz.classList.remove('over'));
+    dz.addEventListener('drop', e=>{ e.preventDefault(); dz.classList.remove('over'); onDrop(p.id); });
+    card.appendChild(h3); card.appendChild(desc); card.appendChild(dz);
+    teamEl.appendChild(card);
+  });
+}
+
+function renderConsequences(){
+  const sc = SCENARIOS[currentScenarioIndex];
+  let sum = 0, covered = 0;
+  conseqEl.innerHTML = "";
+  sc.people.forEach(p=>{
+    const token = assignments[p.id] || "none";
+    const base = p.base;
+    const delta = token==="none" ? 0 : (p.del[token]||0);
+    const pct = Math.max(0, Math.min(100, base + delta));
+    sum += pct;
+    if(token!=="none") covered++;
+
+    const li = document.createElement('li');
+    if(token==="none"){
+      // Baseline narrative with number replacement
+      const key = (lang==='ar') ? "none_ar" : "none_en";
+      let text = p.cons[key] || "";
+      if(lang==='ar'){
+        text = text.replace(/الآن\s*\d+٪/,"الآن "+base+"٪");
+      } else {
+        text = text.replace(/now\s*\d+%/,"now "+base+"%");
+      }
+      li.textContent = text;
+    } else {
+      // Explicit name + delta
+      const name = (lang==='ar'?p.name_ar:p.name_en);
+      const arrow = lang==='ar' ? "من" : "from";
+      const to = lang==='ar' ? "إلى" : "to";
+      const changeWord = lang==='ar'
+        ? (delta>=0 ? "زاد" : "انخفض")
+        : (delta>=0 ? "increased" : "decreased");
+      const signed = (delta>=0?"+":"") + delta + "%";
+      const deltaMsg = lang==='ar'
+        ? `دافعية ${name} ${changeWord} بمقدار ${signed} (${arrow} ${base}٪ ${to} ${pct}٪).`
+        : `${name}'s motivation ${changeWord} by ${signed} (${arrow} ${base}% ${to} ${pct}%).`;
+      li.textContent = deltaMsg;
+    }
+    conseqEl.appendChild(li);
+
+    const dz = [...document.querySelectorAll('.dropzone')].find(z=>z.dataset.personId===p.id);
+    if(dz){
+      if(token==="none"){ dz.textContent = i18n[lang].labels.drop; }
+      else { dz.textContent = i18n[lang].labels.assigned + i18n[lang].tokensPool[token]; }
+    }
+  });
+
+  const avg = Math.round(sum / sc.people.length);
+  kpiMotVal.textContent = avg + "%";
+  kpiMotBar.style.width = avg + "%";
+  kpiCoverageVal.textContent = covered + "/" + sc.people.length;
+
+  const ok = (avg >= SCENARIOS[currentScenarioIndex].target.avg) && (covered === SCENARIOS[currentScenarioIndex].target.cov);
+  targetBox.classList.toggle('good', ok);
+  targetStatus.textContent = ok ? i18n[lang].success : i18n[lang].tuning;
+
+  // Update tray labels
+  [...document.querySelectorAll('.token')].forEach(tok=>{
+    const id = tok.dataset.tokenId;
+    if(!tok.classList.contains('disabled')){
+      tok.textContent = i18n[lang].tokensPool[id] + ` (${countAvailable(id)} ${i18n[lang].labels.available})`;
+    }
+  });
+
+  document.getElementById('tokensLeft').textContent = tokensLeft();
+}
+
+function renderAllSim(){
+  renderTabs();
+  renderHeader();
+  renderTray();
+  renderTeam();
+  renderConsequences();
+}
+
+function switchToHome(){
+  view = "home";
+  homeView.style.display = 'block';
+  simView.style.display = 'none';
+}
+function switchToSim(){
+  view = "sim";
+  homeView.style.display = 'none';
+  simView.style.display = 'block';
+  renderAllSim();
+}
+
+// Drag and drop
+let dragTokenId = null;
+function onDragStart(e){ dragTokenId = e.target.dataset.tokenId; e.dataTransfer.effectAllowed = 'move'; }
+function onDragEnd(){ dragTokenId = null; }
+function onDrop(personId){
+  if(!dragTokenId) return;
+  const sc = SCENARIOS[currentScenarioIndex];
+  if(!sc.active.includes(dragTokenId)) return;
+  if(countAvailable(dragTokenId) <= 0) return;
+  assignments[personId] = dragTokenId;
+  renderAllSim();
+}
+
+// Navigation and controls
+document.getElementById('backHome').addEventListener('click', ()=>{ assignments = {}; switchToHome(); });
+document.getElementById('prevBtn').addEventListener('click', ()=>{
+  currentScenarioIndex = (currentScenarioIndex - 1 + SCENARIOS.length) % SCENARIOS.length;
+  assignments = {};
+  renderAllSim();
+});
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  currentScenarioIndex = (currentScenarioIndex + 1) % SCENARIOS.length;
+  assignments = {};
+  renderAllSim();
+});
+document.getElementById('resetBtn').addEventListener('click', ()=>{ assignments = {}; if(view==='sim') renderAllSim(); });
+document.getElementById('shuffleBtn').addEventListener('click', ()=>{
+  assignments = {};
+  const sc = SCENARIOS[currentScenarioIndex];
+  const people = [...sc.people];
+  const tokens = [...sc.active];
+  people.sort(()=>Math.random()-0.5);
+  tokens.sort(()=>Math.random()-0.5);
+  for(let i=0;i<tokens.length;i++){ assignments[people[i].id] = tokens[i]; }
+  renderAllSim();
+});
+
+// Auto Optimize: exhaustive search ensures best possible average; tuned targets are reachable.
+document.getElementById('autoBtn').addEventListener('click', ()=>{
+  const sc = SCENARIOS[currentScenarioIndex];
+  const people = sc.people.map(p=>p.id);
+  const tokens = [...sc.active];
+  let bestAssign = null;
+  let bestAvg = -Infinity;
+
+  function combinations(arr, k){
+    const res=[];
+    function helper(start, path){
+      if(path.length===k){ res.push([...path]); return; }
+      for(let i=start;i<arr.length;i++) helper(i+1, [...path, arr[i]]);
+    }
+    helper(0, []);
+    return res;
+  }
+  function permutations(arr){
+    const res=[];
+    function perm(a, l){
+      if(l===a.length){ res.push([...a]); return; }
+      for(let i=l;i<a.length;i++){
+        [a[l],a[i]]=[a[i],a[l]];
+        perm(a, l+1);
+        [a[l],a[i]]=[a[i],a[l]];
+      }
+    }
+    perm([...arr],0);
+    return res;
+  }
+
+  const combos = combinations(people, tokens.length);
+  combos.forEach(sel=>{
+    const perms = permutations(tokens);
+    perms.forEach(order=>{
+      const tmp = {};
+      for(let i=0;i<order.length;i++) tmp[sel[i]] = order[i];
+      let sum=0;
+      sc.people.forEach(p=>{
+        const tok = tmp[p.id] || "none";
+        const pct = Math.max(0, Math.min(100, p.base + (tok==="none"?0:(p.del[tok]||0))));
+        sum += pct;
+      });
+      const avg = sum / sc.people.length;
+      if(avg > bestAvg){ bestAvg = avg; bestAssign = tmp; }
+    });
+  });
+
+  if(bestAssign){
+    assignments = bestAssign;
+    renderAllSim();
+  }
+});
+
+// Language toggle
+document.getElementById('langSwitch').addEventListener('click', ()=>{
+  lang = (lang==='en') ? 'ar' : 'en';
+  document.documentElement.dir = (lang==='ar') ? 'rtl' : 'ltr';
+  document.getElementById('titleH1').textContent = i18n[lang].title;
+  document.getElementById('subtitle').textContent = i18n[lang].subtitle;
+  document.getElementById('langSwitch').textContent = (lang==='ar') ? 'English' : 'العربية';
+  renderHome();
+  if(view==='sim'){ renderAllSim(); } else { switchToHome(); }
+});
+
+document.getElementById('startFirst').addEventListener('click', ()=>{
+  currentScenarioIndex = 0;
+  assignments = {};
+  switchToSim();
+});
+
+// Init
+function init(){
+  document.getElementById('titleH1').textContent = i18n[lang].title;
+  document.getElementById('subtitle').textContent = i18n[lang].subtitle;
+  document.getElementById('langSwitch').textContent = (lang==='ar') ? 'English' : 'العربية';
+  renderHome();
+  switchToHome();
+}
+init();
+</script>
+</body>
+</html>
